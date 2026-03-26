@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Panel</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    color: white;
+}
+
+.container {
+    background: white;
+    color: black;
+    padding: 30px;
+    border-radius: 15px;
+    width: 420px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2 {
+    margin-bottom: 10px;
+}
+
+p {
+    color: #555;
+}
+
+button {
+    padding: 10px;
+    margin: 8px;
+    border: none;
+    border-radius: 8px;
+    background: #667eea;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #5a67d8;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+li {
+    background: #f4f4f4;
+    margin: 8px 0;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: left;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h2>📊 Admin Dashboard</h2>
+    <p>View all event registrations</p>
+
+    <ul id="list"></ul>
+
+    <button onclick="load()">🔄 Refresh</button>
+    <button onclick="logout()">🚪 Logout</button>
+</div>
+
+<script>
+// 🔐 Protect admin page
+if (localStorage.getItem("user") !== "admin") {
+    alert("Access Denied!");
+    window.location = "index.html";
+}
+
+// Load registrations
+function load() {
+    let data = JSON.parse(localStorage.getItem("registrations")) || [];
+    let list = document.getElementById("list");
+
+    list.innerHTML = "";
+
+    if (data.length === 0) {
+        list.innerHTML = "<li>No registrations yet</li>";
+        return;
+    }
+
+    data.forEach((x, index) => {
+        let li = document.createElement("li");
+        li.innerHTML = `
+            <strong>${x.name}</strong><br>
+            📧 ${x.email}<br>
+            🎫 ${x.event}
+        `;
+        list.appendChild(li);
+    });
+}
+
+// Logout
+function logout() {
+    localStorage.removeItem("user");
+    window.location = "index.html";
+}
+
+// Auto load
+load();
+</script>
+
+</body>
+</html>

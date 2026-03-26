@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Event System - Login</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    color: white;
+}
+
+.container {
+    background: white;
+    color: black;
+    padding: 30px;
+    border-radius: 15px;
+    width: 320px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2 {
+    margin-bottom: 15px;
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+button {
+    padding: 10px;
+    width: 45%;
+    margin: 5px;
+    border: none;
+    border-radius: 8px;
+    background: #667eea;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #5a67d8;
+}
+
+#message {
+    margin-top: 10px;
+    font-size: 14px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h2>Event Login</h2>
+
+    <input type="text" id="username" placeholder="Enter Username">
+    <input type="password" id="password" placeholder="Enter Password">
+
+    <button onclick="signup()">Sign Up</button>
+    <button onclick="login()">Login</button>
+
+    <p id="message"></p>
+</div>
+
+<script>
+// SIGNUP FUNCTION
+function signup() {
+    let u = document.getElementById("username").value.trim();
+    let p = document.getElementById("password").value.trim();
+
+    if (!u || !p) {
+        message.style.color = "red";
+        return message.innerText = "⚠️ Please fill all fields";
+    }
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    if (users.find(x => x.username === u)) {
+        message.style.color = "red";
+        return message.innerText = "❌ User already exists";
+    }
+
+    users.push({ username: u, password: p });
+    localStorage.setItem("users", JSON.stringify(users));
+
+    message.style.color = "green";
+    message.innerText = "✅ Signup successful!";
+}
+
+// LOGIN FUNCTION
+function login() {
+    let u = document.getElementById("username").value.trim();
+    let p = document.getElementById("password").value.trim();
+
+    if (!u || !p) {
+        message.style.color = "red";
+        return message.innerText = "⚠️ Enter username & password";
+    }
+
+    // 🔐 Hidden Admin Login
+    if (u === "arav" && p === "12345678") {
+        localStorage.setItem("user", "admin");
+        window.location.href = "admin.html";
+        return;
+    }
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    let valid = users.find(x => x.username === u && x.password === p);
+
+    if (valid) {
+        localStorage.setItem("user", u);
+        window.location.href = "event.html";
+    } else {
+        message.style.color = "red";
+        message.innerText = "❌ Invalid login credentials";
+    }
+}
+</script>
+
+</body>
+</html>
